@@ -1,0 +1,39 @@
+<div class="checkout">
+  <h2>Checkout</h2>
+  <div *ngIf="items.length; else empty">
+    <ul>
+      <li *ngFor="let it of items">{{ it.product.name }} x {{ it.quantity }} - ${{ (it.product.price * it.quantity).toFixed(2) }}</li>
+    </ul>
+    <p><strong>Total: $ {{ total().toFixed(2) }}</strong></p>
+
+    <form [formGroup]="orderForm" (ngSubmit)="placeOrder()" class="form-grid">
+      <label>
+        <span>Name</span>
+        <input type="text" formControlName="name" />
+        <div class="error" *ngIf="orderForm.get('name')?.touched && orderForm.get('name')?.hasError('required')">Name is required</div>
+      </label>
+
+      <label>
+        <span>Email</span>
+        <input type="email" formControlName="email" />
+        <div class="error" *ngIf="orderForm.get('email')?.touched">
+          <div *ngIf="orderForm.get('email')?.hasError('required')">Email is required</div>
+          <div *ngIf="orderForm.get('email')?.hasError('email')">Enter a valid email</div>
+        </div>
+      </label>
+
+      <label class="full">
+        <span>Address</span>
+        <textarea formControlName="address"></textarea>
+        <div class="error" *ngIf="orderForm.get('address')?.touched && orderForm.get('address')?.hasError('required')">Address is required</div>
+      </label>
+
+      <div class="actions">
+        <button type="submit" [disabled]="submitting || orderForm.invalid">Place order</button>
+      </div>
+    </form>
+  </div>
+  <ng-template #empty>
+    <p>Your cart is empty. Add items before checking out.</p>
+  </ng-template>
+</div>

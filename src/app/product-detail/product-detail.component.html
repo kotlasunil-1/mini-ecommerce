@@ -1,0 +1,18 @@
+<div *ngIf="product; else missing">
+	<div class="detail">
+		<img *ngIf="product.image" [src]="product.image" alt="{{product.name}}" class="detail-image" />
+		<div class="detail-info">
+			<h2>{{ product.name }}</h2>
+			<p class="price">$ {{ product.price.toFixed(2) }}</p>
+			<p class="desc">{{ product.description }}</p>
+			<label>Quantity: <input type="number" [(ngModel)]="qty" (change)="validateQty()" min="1" /></label>
+			<div class="actions">
+				<button (click)="addToCart()" [disabled]="inCart">{{ inCart ? 'In cart' : 'Add to cart' }}</button>
+			</div>
+		</div>
+	</div>
+</div>
+<ng-template #missing>
+	<p>Product not found.</p>
+</ng-template>
+

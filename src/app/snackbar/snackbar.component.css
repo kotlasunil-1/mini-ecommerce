@@ -1,0 +1,40 @@
+:host {
+  position: fixed;
+  inset: auto 0 16px 0;
+  display: flex;
+  justify-content: center;
+  pointer-events: none; /* clicks pass through except on the snackbar itself */
+  z-index: 1000;
+}
+
+.snackbar {
+  pointer-events: auto;
+  background: #323232;
+  color: #fff;
+  padding: 12px 16px;
+  border-radius: 6px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+  min-width: 200px;
+  max-width: 90vw;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  transform: translateY(0);
+  opacity: 1;
+  transition: transform 220ms cubic-bezier(.2,.8,.2,1), opacity 220ms ease;
+}
+
+
+.snackbar .close {
+  background: transparent;
+  border: none;
+  color: #fff;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+/* small screens */
+@media (max-width: 480px) {
+  :host { inset: auto 0 12px 0; }
+  .snackbar { padding: 12px; }
+}

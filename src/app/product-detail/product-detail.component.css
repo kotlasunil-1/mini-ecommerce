@@ -1,0 +1,54 @@
+:host {
+	display: block;
+	padding: 20px;
+}
+
+.detail {
+	display: flex;
+	gap: 20px;
+	align-items: flex-start;
+	background: #fff;
+	padding: 16px;
+	border-radius: 8px;
+	box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+}
+
+.detail-image {
+	width: 280px;
+	height: 220px;
+	object-fit: cover;
+	border-radius: 6px;
+	background: #fafafa;
+}
+
+.detail-info h2 {
+	margin: 0 0 8px 0;
+}
+
+.detail-info .price {
+	color: #d84315;
+	font-weight: 800;
+	font-size: 1.2rem;
+	margin-bottom: 8px;
+}
+
+.detail-info label {
+	display: block;
+	margin: 10px 0;
+}
+
+.actions button {
+	padding: 8px 12px;
+	background: #1976d2;
+	color: white;
+	border: none;
+	border-radius: 6px;
+	cursor: pointer;
+}
+
+.actions button:disabled {
+	background: #bdbdbd;
+	cursor: not-allowed;
+}
+
+

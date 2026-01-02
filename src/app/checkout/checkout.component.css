@@ -1,0 +1,53 @@
+.checkout {
+  padding: 16px;
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  align-items: start;
+  margin-top: 12px;
+}
+
+.checkout label {
+  display: block;
+}
+
+.checkout label span {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+.checkout label.full {
+  grid-column: 1 / -1;
+}
+
+.checkout input,
+.checkout textarea {
+  width: 100%;
+  max-width: 100%;
+  padding: 8px;
+  border-radius: 6px;
+  border: 1px solid #ddd;
+  box-sizing: border-box;
+}
+
+.checkout textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.actions { margin-top: 12px; }
+
+.actions button {
+  padding: 8px 14px;
+  border-radius: 6px;
+  background: #1976d2;
+  color: white;
+  border: none;
+  cursor: pointer;
+}

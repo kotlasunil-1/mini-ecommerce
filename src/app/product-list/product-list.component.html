@@ -1,0 +1,24 @@
+<div class="product-controls">
+	<label>Search: <input type="text" [(ngModel)]="search" placeholder="Search products..." /></label>
+</div>
+
+<!-- loading / error states -->
+<div *ngIf="loading" class="loading">Loading products…</div>
+<div *ngIf="error" class="error">
+	{{ error }} <button (click)="loadProducts()">Retry</button>
+</div>
+
+<div class="product-grid" *ngIf="!loading && !error">
+	<div class="product-card" *ngFor="let p of filteredProducts">
+		<div class="image-wrap" *ngIf="p.image">
+			<img [src]="p.image" alt="{{p.name}}" class="product-image" />
+		</div>
+		<h3>{{ p.name }}</h3>
+		<p class="price">$ {{ p.price.toFixed(2) }}</p>
+		<p class="desc">{{ p.description }}</p>
+		<div class="actions">
+			<a [routerLink]="['/product', p.id]">View</a>
+			<button *ngIf="!inCart.has(p.id)" (click)="addToCart(p)">Add to cart</button>
+		</div> 
+	</div>
+</div>
