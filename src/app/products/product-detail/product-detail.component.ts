@@ -3,9 +3,9 @@ import { Component, OnDestroy } from '@angular/core';
 import { Subscription } from 'rxjs';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute } from '@angular/router';
-import { Product } from '../models/product';
-import { ProductService } from '../services/product.service';
-import { CartService } from '../services/cart.service';
+import { Product } from '../../models/product';
+import { ProductService } from '../../services/product.service';
+import { CartService } from '../../services/cart.service';
 import { FormsModule } from '@angular/forms';
 
 @Component({
